@@ -1,0 +1,12 @@
+{
+  "version": "1.0.1",
+  "releaseNotes": "StructPilot now checks for desktop updates when it opens. Use Check for updates in the footer to check anytime. Review the release notes, approve the download and choose when to restart. The applied frame is backed up before updating. Windows preview installers remain unsigned.",
+  "files": [
+    {
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.0.1/StructPilot-Setup.exe",
+      "sha512": "c5eIuwK+8lg5j6oOsjlGBIhMBarX3mHGVTW//jAjqBIxfLAoOCNx42iBnFLJZOmSIL6vbrlD46JVfYALyCZyIA==",
+      "size": 135123898
+    }
+  ],
+  "signature": "CAQZMnK4L+CEDZK7rIjXZuTFk4rPjV/6/hD37MUumZXu4r78jtx76ifnhw3A+JggbrIvZtcnoVRVFlvw0hmkBw=="
+}
