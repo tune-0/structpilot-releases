@@ -1,0 +1,51 @@
+name: Windows installer verification
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  setup:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Verify the published installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.0.0-preview.1/StructPilot-Setup.exe' -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne '7ea04debcd7518e54b2b7c3b18a589f9b2374c5d2138199451378b8ddc681d97') { throw 'Unexpected installer' }
+      - name: Install for the current user
+        shell: pwsh
+        run: |
+          $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
+          $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
+          if (Test-Path -LiteralPath $dir) { throw 'Directory already exists' }
+          $process = Start-Process -FilePath $file -ArgumentList "/S /currentuser /D=$dir" -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or !(Test-Path "$dir/StructPilot.exe")) { throw "Installation failed ($($process.ExitCode))" }
+      - name: Verify the bundled engine without a system Python on PATH
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
+          $engine = Join-Path $dir 'resources/Engine/Engine.exe'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $model = '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}'
+          $response = $model | & $engine | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $response.ss6Fixture -ne 'A' -or $response.model.nodes.Count -ne 6 -or $response.model.members.Count -ne 5) { throw 'Unexpected model' }
+          $draft = Join-Path $env:RUNNER_TEMP 'Student.std'
+          [IO.File]::WriteAllText($draft,$response.std,[Text.Encoding]::ASCII)
+          if ((Get-FileHash $draft).Hash -ne '44bb4fc62c15d0649265265f1ddefc0c698172ee5440afff9bf288cba1b407a7') { throw 'Draft differs from reference' }
+          $inspector = '' | & $engine --inspect | ConvertFrom-Json
+          Write-Output "Inspector state $($inspector.state)"
+          if (!$inspector.state -or $inspector.state -in 'failed','dependency') { throw 'Inspector unavailable' }
+      - name: Uninstall and check draft preservation
+        if: always()
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
+          $uninstall = Join-Path $dir 'Uninstall StructPilot.exe'
+          if (!(Test-Path -LiteralPath $uninstall)) { throw 'Missing uninstaller' }
+          $process = Start-Process -FilePath $uninstall -ArgumentList '/S /currentuser' -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or (Test-Path "$dir/StructPilot.exe") -or (Test-Path "$dir/resources/Engine/Engine.exe")) { throw 'Uninstall failed' }
+          $draft = Join-Path $env:RUNNER_TEMP 'Student.std'
+          if ((Get-FileHash $draft).Hash -ne '44bb4fc62c15d0649265265f1ddefc0c698172ee5440afff9bf288cba1b407a7') { throw 'Draft disappeared or changed' }
