@@ -1,12 +1,12 @@
 {
-  "version": "1.1.0",
-  "releaseNotes": "Save local projects, restore revisions and transfer frames with JSON backups. Select individual nodes and members to edit geometry, supports and sections. Add point forces and moments, inspect load directions and review results from supported STAAD.Pro V8i SS6 runs. Export a backup before updating. Windows preview installers remain unsigned.",
+  "version": "1.2.0",
+  "releaseNotes": "Describe a frame, review proposed edits and explore the interactive tour. Hide drawing layers without changing the model. On Windows, inspect supported STD files and edit a separate copy. Explore supported PLANE and SPACE results and export PDF or Excel reports. Analysis requires a supported licensed STAAD.Pro V8i SS6 installation. Back up your project before updating. This Windows preview installer is unsigned.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.1.0/StructPilot-Setup.exe",
-      "sha512": "Cg5bWMDr/dUJxsFMJjNL/DB9kYSZITNqF1VW22UxKalWQz8HQqR2O1rpAXxrQ5oL/qNJiOz3iUxYiHUEViQ3YQ==",
-      "size": 135257967
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.2.0/StructPilot-Setup.exe",
+      "sha512": "2IarFH3vLPeiAaGf4w3U3SzO7YQoBKohkc11+YJ0tllrgyTcZP9aDwX4viMGpFZzJ7WxU2uaoU9TWAgv40NREw==",
+      "size": 170097392
     }
   ],
-  "signature": "jRrbujr3yHQrX0QluTDEHMXhQXlDZDy1xJvygVJSbEGnR8MQo1yYm42u2X3nAuaLbpqezb59vxiekn9tw2umBw=="
+  "signature": "Fc9NwZYBEzCnqbCowKMW4TjNDeY4keQIoUr8ca7Doqgb8CO8o+GHEQLscv4X7an50/pUERs0+JGY1Fh+gNBDDA=="
 }
