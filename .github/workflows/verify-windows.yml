@@ -1,8 +1,7 @@
 name: Windows installer verification
 on:
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
   setup:
     strategy:
@@ -25,13 +24,10 @@ jobs:
           if ($process.ExitCode -ne 0 -or (Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.1.0*') { throw 'Previous install failed' }
       - name: Verify candidate and prepare synthetic profile
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
-          $asset = 920794899
-          Invoke-WebRequest -Uri "https://api.github.com/repos/tune-0/structpilot-releases/releases/assets/$asset" -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept='application/octet-stream'} -OutFile $file
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.2.0/StructPilot-Setup.exe' -OutFile $file
           if ((Get-FileHash -LiteralPath $file).Hash -ne '95e0258cbb26a745e397b90bd7651d041675f5951ee56624b76f13303a84a518') { throw 'Unexpected installer' }
           $backup = New-Item -ItemType Directory -Path "$env:APPDATA/StructPilot/Update backups" -Force
           '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}' | Set-Content "$backup/frame-1.2.0.json" -Encoding ascii
