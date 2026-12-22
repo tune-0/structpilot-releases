@@ -1,27 +1,57 @@
 name: Windows installer verification
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
   setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fresh, upgrade]
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Verify the published installer
+      - name: Install previous release for upgrade test
+        if: matrix.mode == 'upgrade'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP 'Previous.exe'
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.1.0/StructPilot-Setup.exe' -OutFile $file
+          if ((Get-FileHash $file).Hash -ne '19bab5ac1977e54ce74ddbf23a00345db84dfb80ae1632171a2b5cf453a883d4') { throw 'Previous installer mismatch' }
+          $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
+          $process = Start-Process -FilePath $file -ArgumentList "/S /currentuser /D=$dir" -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or (Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.1.0*') { throw 'Previous install failed' }
+      - name: Verify candidate and prepare synthetic profile
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
-          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.0.0-preview.1/StructPilot-Setup.exe' -OutFile $file
-          if ((Get-FileHash -LiteralPath $file).Hash -ne '7ea04debcd7518e54b2b7c3b18a589f9b2374c5d2138199451378b8ddc681d97') { throw 'Unexpected installer' }
+          $asset = gh api repos/tune-0/structpilot-releases/releases/492571793/assets --jq '.[] | select(.name=="StructPilot-Setup.exe") | .id'
+          if (!$asset) { throw 'Missing candidate installer' }
+          Invoke-WebRequest -Uri "https://api.github.com/repos/tune-0/structpilot-releases/releases/assets/$asset" -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept='application/octet-stream'} -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne '95e0258cbb26a745e397b90bd7651d041675f5951ee56624b76f13303a84a518') { throw 'Unexpected installer' }
+          $backup = New-Item -ItemType Directory -Path "$env:APPDATA/StructPilot/Update backups" -Force
+          '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}' | Set-Content "$backup/frame-1.2.0.json" -Encoding ascii
       - name: Install for the current user
         shell: pwsh
         run: |
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
           $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
-          if (Test-Path -LiteralPath $dir) { throw 'Directory already exists' }
+          if ('${{ matrix.mode }}' -eq 'fresh' -and (Test-Path -LiteralPath $dir)) { throw 'Directory already exists' }
           $process = Start-Process -FilePath $file -ArgumentList "/S /currentuser /D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode -ne 0 -or !(Test-Path "$dir/StructPilot.exe")) { throw "Installation failed ($($process.ExitCode))" }
+          if ((Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.2.0*') { throw 'Version mismatch' }
+          $app = Start-Process -FilePath "$dir/StructPilot.exe" -ArgumentList '--disable-gpu' -WindowStyle Hidden -PassThru
+          try {
+            for ($i=0; $i -lt 45 -and !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored"); $i++) { Start-Sleep 1 }
+            if ($app.HasExited -or !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored")) { throw 'Startup or recovery failed' }
+          } finally {
+            if (!$app.HasExited) { $app.CloseMainWindow() | Out-Null; if (!$app.WaitForExit(10000)) { $app.Kill($true) } }
+          }
       - name: Verify the bundled engine without a system Python on PATH
         shell: pwsh
         run: |
@@ -49,3 +79,4 @@ jobs:
           if ($process.ExitCode -ne 0 -or (Test-Path "$dir/StructPilot.exe") -or (Test-Path "$dir/resources/Engine/Engine.exe")) { throw 'Uninstall failed' }
           $draft = Join-Path $env:RUNNER_TEMP 'Student.std'
           if ((Get-FileHash $draft).Hash -ne '44bb4fc62c15d0649265265f1ddefc0c698172ee5440afff9bf288cba1b407a7') { throw 'Draft disappeared or changed' }
+          if (!(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored")) { throw 'Recovery backup missing after uninstall' }
