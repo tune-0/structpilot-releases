@@ -30,8 +30,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
-          $asset = gh api repos/tune-0/structpilot-releases/releases/492571793/assets --jq '.[] | select(.name=="StructPilot-Setup.exe") | .id'
-          if (!$asset) { throw 'Missing candidate installer' }
+          $asset = 920794899
           Invoke-WebRequest -Uri "https://api.github.com/repos/tune-0/structpilot-releases/releases/assets/$asset" -Headers @{Authorization="Bearer $env:GH_TOKEN";Accept='application/octet-stream'} -OutFile $file
           if ((Get-FileHash -LiteralPath $file).Hash -ne '95e0258cbb26a745e397b90bd7651d041675f5951ee56624b76f13303a84a518') { throw 'Unexpected installer' }
           $backup = New-Item -ItemType Directory -Path "$env:APPDATA/StructPilot/Update backups" -Force
@@ -69,7 +68,7 @@ jobs:
           Write-Output "Inspector state $($inspector.state)"
           if (!$inspector.state -or $inspector.state -in 'failed','dependency') { throw 'Inspector unavailable' }
       - name: Uninstall and check draft preservation
-        if: always()
+        if: success()
         shell: pwsh
         run: |
           $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
