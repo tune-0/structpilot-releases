@@ -1,12 +1,12 @@
 {
-  "version": "1.2.0",
-  "releaseNotes": "Describe a frame, review proposed edits and explore the interactive tour. Hide drawing layers without changing the model. On Windows, inspect supported STD files and edit a separate copy. Explore supported PLANE and SPACE results and export PDF or Excel reports. Analysis requires a supported licensed STAAD.Pro V8i SS6 installation. Back up your project before updating. This Windows preview installer is unsigned.",
+  "version": "1.3.0",
+  "releaseNotes": "Color members by section size, name C1 and C2, and isolate matching members. Inspect node and member properties and loads. Open the bell for release history and the new feature tour. Save a JSON backup and any analysis reports before restarting. This Windows preview installer is unsigned.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.2.0/StructPilot-Setup.exe",
-      "sha512": "2IarFH3vLPeiAaGf4w3U3SzO7YQoBKohkc11+YJ0tllrgyTcZP9aDwX4viMGpFZzJ7WxU2uaoU9TWAgv40NREw==",
-      "size": 170097392
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.3.0/StructPilot-Setup.exe",
+      "sha512": "NwLzR9XjC/2F3gFtFtQo1sqlwTxpJt/TyXaGait2EAayEGYGnVZGxyvBzpqp5WCA8hAdFyM4Ov4YoiAcE0VfLA==",
+      "size": 170088886
     }
   ],
-  "signature": "Fc9NwZYBEzCnqbCowKMW4TjNDeY4keQIoUr8ca7Doqgb8CO8o+GHEQLscv4X7an50/pUERs0+JGY1Fh+gNBDDA=="
+  "signature": "vNGyytc9E5YvuHr/4dYrsUTlirTNmF394gzcOxQlkWMNH2Y6YmzTUS67qbGarEqvkecDFee5lo94LQwDr5vBDQ=="
 }
