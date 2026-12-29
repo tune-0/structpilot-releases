@@ -17,20 +17,20 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'Previous.exe'
-          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.1.0/StructPilot-Setup.exe' -OutFile $file
-          if ((Get-FileHash $file).Hash -ne '19bab5ac1977e54ce74ddbf23a00345db84dfb80ae1632171a2b5cf453a883d4') { throw 'Previous installer mismatch' }
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.2.0/StructPilot-Setup.exe' -OutFile $file
+          if ((Get-FileHash $file).Hash -ne '95e0258cbb26a745e397b90bd7651d041675f5951ee56624b76f13303a84a518') { throw 'Previous installer mismatch' }
           $dir = Join-Path $env:RUNNER_TEMP 'StructPilotTest'
           $process = Start-Process -FilePath $file -ArgumentList "/S /currentuser /D=$dir" -WindowStyle Hidden -Wait -PassThru
-          if ($process.ExitCode -ne 0 -or (Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.1.0*') { throw 'Previous install failed' }
+          if ($process.ExitCode -ne 0 -or (Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.2.0*') { throw 'Previous install failed' }
       - name: Verify candidate and prepare synthetic profile
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
-          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.2.0/StructPilot-Setup.exe' -OutFile $file
-          if ((Get-FileHash -LiteralPath $file).Hash -ne '95e0258cbb26a745e397b90bd7651d041675f5951ee56624b76f13303a84a518') { throw 'Unexpected installer' }
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v1.3.0/StructPilot-Setup.exe' -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne 'f29d449db8450cf1372e0e2fcf2c23bde1f4353c811738acf06843410b6aa924') { throw 'Unexpected installer' }
           $backup = New-Item -ItemType Directory -Path "$env:APPDATA/StructPilot/Update backups" -Force
-          '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}' | Set-Content "$backup/frame-1.2.0.json" -Encoding ascii
+          '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}' | Set-Content "$backup/frame-1.3.0.json" -Encoding ascii
       - name: Install for the current user
         shell: pwsh
         run: |
@@ -39,11 +39,11 @@ jobs:
           if ('${{ matrix.mode }}' -eq 'fresh' -and (Test-Path -LiteralPath $dir)) { throw 'Directory already exists' }
           $process = Start-Process -FilePath $file -ArgumentList "/S /currentuser /D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode -ne 0 -or !(Test-Path "$dir/StructPilot.exe")) { throw "Installation failed ($($process.ExitCode))" }
-          if ((Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.2.0*') { throw 'Version mismatch' }
+          if ((Get-Item "$dir/StructPilot.exe").VersionInfo.ProductVersion -notlike '1.3.0*') { throw 'Version mismatch' }
           $app = Start-Process -FilePath "$dir/StructPilot.exe" -ArgumentList '--disable-gpu' -WindowStyle Hidden -PassThru
           try {
-            for ($i=0; $i -lt 45 -and !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored"); $i++) { Start-Sleep 1 }
-            if ($app.HasExited -or !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored")) { throw 'Startup or recovery failed' }
+            for ($i=0; $i -lt 45 -and !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.3.0.json.*.restored"); $i++) { Start-Sleep 1 }
+            if ($app.HasExited -or !(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.3.0.json.*.restored")) { throw 'Startup or recovery failed' }
           } finally {
             if (!$app.HasExited) { $app.CloseMainWindow() | Out-Null; if (!$app.WaitForExit(10000)) { $app.Kill($true) } }
           }
@@ -74,4 +74,4 @@ jobs:
           if ($process.ExitCode -ne 0 -or (Test-Path "$dir/StructPilot.exe") -or (Test-Path "$dir/resources/Engine/Engine.exe")) { throw 'Uninstall failed' }
           $draft = Join-Path $env:RUNNER_TEMP 'Student.std'
           if ((Get-FileHash $draft).Hash -ne '44bb4fc62c15d0649265265f1ddefc0c698172ee5440afff9bf288cba1b407a7') { throw 'Draft disappeared or changed' }
-          if (!(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.2.0.json.*.restored")) { throw 'Recovery backup missing after uninstall' }
+          if (!(Test-Path "$env:APPDATA/StructPilot/Update backups/frame-1.3.0.json.*.restored")) { throw 'Recovery backup missing after uninstall' }
