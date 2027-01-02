@@ -1,7 +1,7 @@
 name: Windows installer verification
 on:
   workflow_dispatch:
-permissions: { contents: read }
+permissions: {}
 jobs:
   setup:
     strategy:
@@ -27,8 +27,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'StructPilot-Setup.exe'
-          Invoke-WebRequest -Headers @{Authorization="Bearer ${{ github.token }}";Accept="application/octet-stream"} -Uri "https://api.github.com/repos/tune-0/structpilot-releases/releases/assets/988425491" -OutFile $file
-          if ((Get-FileHash -LiteralPath $file).Hash -ne '88594a33181fd41a7a39efe1f233a5474fad0b8d5984c9cdc60c68e554f872d6') { throw 'Unexpected installer' }
+          Invoke-WebRequest -Uri 'https://github.com/tune-0/structpilot-releases/releases/download/v2.0.0/StructPilot-Setup.exe' -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne 'dedab8312cb403f7cbd104ab3b247876d19e85f6d1b6fcf42f242a68a7e47381') { throw 'Unexpected installer' }
           $backup = New-Item -ItemType Directory -Path "$env:APPDATA/StructPilot/Update backups" -Force
           '{"kind":"PLANE","units":{"length":"m","force":"kN"},"axis":"Y-up","x":["4","4"],"heights":["3"],"z":[]}' | Set-Content "$backup/frame-2.0.0.json" -Encoding ascii
       - name: Install for the current user
