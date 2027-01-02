@@ -1,12 +1,12 @@
 {
-  "version": "1.5.0",
-  "releaseNotes": "Check missing inputs, inspect elevations and crossings, and import more STD drafts. Export named groups, member materials and distributed load intervals as drafts. Open the bell for the new tour. Save a JSON backup and reports before restarting. This Windows preview installer is unsigned.",
+  "version": "2.0.0",
+  "releaseNotes": "Open PDF plans in Projects, trace or review suggested members and compare aligned storeys in 3D. Check the drawing and confirm geometry before editing. See the Field guide for the PDF walkthrough. Save JSON backups and reports before restarting. Windows may warn about the unsigned installer.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.5.0/StructPilot-Setup.exe",
-      "sha512": "GusqCo6f0TorNQNn6A5DyquaisjUP6mO36BKUGrOQjG3LWxCorcfE6KCiAV9LAKttuCul+0sKvksre+w2Io5cA==",
-      "size": 170142549
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v2.0.0/StructPilot-Setup.exe",
+      "sha512": "dk9L9zY0TZjnSsshdQHewe1nSKsFhwEJVz0zpsPW+JtQc8QxnUXf65REK456HtSr+leha2JY906YsaSlInrQvQ==",
+      "size": 170751231
     }
   ],
-  "signature": "oNNE9uWTwbQMnbH9CXjNu4VRxbCUtUj2JgXDfAH9NxU9SD3KNEi7Y33n5uqwfKP+h6noB3mP9vNKslbncOpzDg=="
+  "signature": "fjE0QlfvpFQlJd+CbV9h1wQTaXCC6TGRE+sokFPcrRAUVKIfNXqmkez3mwrPiMkODlLHp/POzDhb2XdwXMYMDQ=="
 }
