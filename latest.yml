@@ -1,12 +1,12 @@
 {
-  "version": "2.0.0",
-  "releaseNotes": "Open PDF plans in Projects, trace or review suggested members and compare aligned storeys in 3D. Check the drawing and confirm geometry before editing. See the Field guide for the PDF walkthrough. Save JSON backups and reports before restarting. Windows may warn about the unsigned installer.",
+  "version": "2.1.0",
+  "releaseNotes": "Follow guided PDF calibration, review perimeter spans and joints, preview column alignment and compare levels. Check all suggestions against the drawing. Save JSON backups and reports before restarting. Windows may warn about the unsigned installer.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v2.0.0/StructPilot-Setup.exe",
-      "sha512": "dk9L9zY0TZjnSsshdQHewe1nSKsFhwEJVz0zpsPW+JtQc8QxnUXf65REK456HtSr+leha2JY906YsaSlInrQvQ==",
-      "size": 170751231
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v2.1.0/StructPilot-Setup.exe",
+      "sha512": "zGp05VH4ctWVWNr7c2aPcbWua6vqM3tTMP9zRM4WVj03eCt65CgJUz4qoAJAJlRKT8mGs0D4/0A36wFOhHq7HQ==",
+      "size": 170794926
     }
   ],
-  "signature": "fjE0QlfvpFQlJd+CbV9h1wQTaXCC6TGRE+sokFPcrRAUVKIfNXqmkez3mwrPiMkODlLHp/POzDhb2XdwXMYMDQ=="
+  "signature": "Jk1eJxp10EcPRLBjTDLfvTLXWr75wOXW/dyDYmYxZ6cWCvhQOCFZTvSwDT0U6YOoIBoz4IoLHkDVj9ksG8rxAw=="
 }
