@@ -1,12 +1,12 @@
 {
-  "version": "2.1.0",
-  "releaseNotes": "Follow guided PDF calibration, review perimeter spans and joints, preview column alignment and compare levels. Check all suggestions against the drawing. Save JSON backups and reports before restarting. Windows may warn about the unsigned installer.",
+  "version": "2.2.0",
+  "releaseNotes": "Save and resume local PDF drafts, compare the drawing with a live 3D frame and switch between projects. Save applied models and keep JSON backups before restarting. PDF drafts are separate from model backups. Windows may warn about the unsigned installer.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v2.1.0/StructPilot-Setup.exe",
-      "sha512": "zGp05VH4ctWVWNr7c2aPcbWua6vqM3tTMP9zRM4WVj03eCt65CgJUz4qoAJAJlRKT8mGs0D4/0A36wFOhHq7HQ==",
-      "size": 170794926
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v2.2.0/StructPilot-Setup.exe",
+      "sha512": "ptv5KdKY2NGOnRt7CL7JqbCEW5lR4eAtYMRqnXgwVLhNpFh1wUSBKH1If/OX6ETNa47+omQ6KkomSh06N5xeXQ==",
+      "size": 170788741
     }
   ],
-  "signature": "Jk1eJxp10EcPRLBjTDLfvTLXWr75wOXW/dyDYmYxZ6cWCvhQOCFZTvSwDT0U6YOoIBoz4IoLHkDVj9ksG8rxAw=="
+  "signature": "ABVxfpJncBICx3PquJj+BTemEErt1QTgsn4wUqyorMnUM9NthtbSYTlXJ8kobcuGUh5TwBH9c143wES0S9XJBg=="
 }
