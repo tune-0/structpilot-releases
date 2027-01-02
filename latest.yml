@@ -1,12 +1,12 @@
 {
-  "version": "1.4.0",
-  "releaseNotes": "Model member offsets and beta angles, end releases, roller and spring supports, truss bracing, floor pressures and new section shapes. Open the bell to tour all six tools. These inputs are for draft export pending V8i checks. Save a JSON backup and any reports before restarting. This Windows preview installer is unsigned.",
+  "version": "1.5.0",
+  "releaseNotes": "Check missing inputs, inspect elevations and crossings, and import more STD drafts. Export named groups, member materials and distributed load intervals as drafts. Open the bell for the new tour. Save a JSON backup and reports before restarting. This Windows preview installer is unsigned.",
   "files": [
     {
-      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.4.0/StructPilot-Setup.exe",
-      "sha512": "6sk3rU9Mm60+gzdhMKMLLfovcPnQQjN+KphDj9oUiST+Gs6JtrzSQ2Ep5ZzkMc3poMGyetBRXPW48dDLK4AwWQ==",
-      "size": 170126057
+      "url": "https://github.com/tune-0/structpilot-releases/releases/download/v1.5.0/StructPilot-Setup.exe",
+      "sha512": "GusqCo6f0TorNQNn6A5DyquaisjUP6mO36BKUGrOQjG3LWxCorcfE6KCiAV9LAKttuCul+0sKvksre+w2Io5cA==",
+      "size": 170142549
     }
   ],
-  "signature": "bur3u6vnggsKttEWY+C+J7sn4s/jgqfg9o2EshLiT09HgTgA4XNd0bE1udYNQNpVpzy6dYpI4q9gCzl3u737Dw=="
+  "signature": "oNNE9uWTwbQMnbH9CXjNu4VRxbCUtUj2JgXDfAH9NxU9SD3KNEi7Y33n5uqwfKP+h6noB3mP9vNKslbncOpzDg=="
 }
